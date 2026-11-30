@@ -40,6 +40,7 @@ public sealed class IdentitySeederTests
         // Given: Two equal-order groups define one user differently and contribute separate roles and claims.
         _harness.Set("IdentitySeeder:Alpha:Order", "10");
         _harness.Set("IdentitySeeder:Alpha:Users:0:UserName", "shared-user");
+        _harness.Set("IdentitySeeder:Alpha:Users:0:Password", "P@ssword01");
         _harness.Set("IdentitySeeder:Alpha:Users:0:Email", "alpha@example.com");
         _harness.Set("IdentitySeeder:Alpha:Users:0:Roles:0", "Reader");
         _harness.Set("IdentitySeeder:Alpha:Users:0:Claims:0:Type", "permission");
@@ -52,21 +53,26 @@ public sealed class IdentitySeederTests
         _harness.Set("IdentitySeeder:Earlier:Order", "5");
         _harness.Set("IdentitySeeder:Earlier:Users:0:UserName", "ordered-user");
         _harness.Set("IdentitySeeder:Earlier:Users:0:Email", "earlier@example.com");
+        _harness.Set("IdentitySeeder:Earlier:Users:0:Password", "P@ssword01");
 
         _harness.Set("IdentitySeeder:Later:Order", "50");
         _harness.Set("IdentitySeeder:Later:Users:0:UserName", "ordered-user");
         _harness.Set("IdentitySeeder:Later:Users:0:Email", "later@example.com");
+        _harness.Set("IdentitySeeder:Later:Users:0:Password", "P@ssword01");
 
         _harness.Set("IdentitySeeder:DefaultOrder:Users:0:UserName", "default-order-user");
         _harness.Set("IdentitySeeder:DefaultOrder:Users:0:Email", "default@example.com");
+        _harness.Set("IdentitySeeder:DefaultOrder:Users:0:Password", "P@ssword01");
 
         _harness.Set("IdentitySeeder:ExplicitOrder:Order", "1");
         _harness.Set("IdentitySeeder:ExplicitOrder:Users:0:UserName", "default-order-user");
         _harness.Set("IdentitySeeder:ExplicitOrder:Users:0:Email", "explicit@example.com");
+        _harness.Set("IdentitySeeder:ExplicitOrder:Users:0:Password", "P@ssword01");
 
         _harness.Set("IdentitySeeder:Zulu:Order", "10");
         _harness.Set("IdentitySeeder:Zulu:Users:0:UserName", "shared-user");
         _harness.Set("IdentitySeeder:Zulu:Users:0:Email", "zulu@example.com");
+        _harness.Set("IdentitySeeder:Zulu:Users:0:Password", "P@ssword01");
         _harness.Set("IdentitySeeder:Zulu:Users:0:Roles:0", "Reader");
         _harness.Set("IdentitySeeder:Zulu:Users:0:Roles:1", "Contributor");
         _harness.Set("IdentitySeeder:Zulu:Users:0:Claims:0:Type", "permission");
@@ -114,6 +120,7 @@ public sealed class IdentitySeederTests
         _harness.Set("IdentitySeeder:Application:Roles:0:Name", "Reader");
         _harness.Set("IdentitySeeder:Application:Users:0:UserName", "seed-user");
         _harness.Set("IdentitySeeder:Application:Users:0:Roles:0", "Reader");
+        _harness.Set("IdentitySeeder:Application:Users:0:Password", "P@ssword01");
         _harness.Set("IdentitySeeder:Application:Users:0:Claims:0:Type", "permission");
         _harness.Set("IdentitySeeder:Application:Users:0:Claims:0:Value", "read");
         _harness.Set("IdentitySeeder:Application:UserClaims:0:UserName", "seed-user");
@@ -234,6 +241,7 @@ public sealed class IdentitySeederTests
         // Given: Nested and independent claims overlap for a user created in the first group.
         _harness.Set("IdentitySeeder:Accounts:Order", "0");
         _harness.Set("IdentitySeeder:Accounts:Users:0:UserName", "Tester");
+        _harness.Set("IdentitySeeder:Accounts:Users:0:Password", "P@ssword01");
         _harness.Set("IdentitySeeder:Accounts:Users:0:Claims:0:Type", "permission");
         _harness.Set("IdentitySeeder:Accounts:Users:0:Claims:0:Value", "read");
         _harness.Set("IdentitySeeder:Accounts:UserClaims:0:UserName", "Tester");
@@ -278,6 +286,7 @@ public sealed class IdentitySeederTests
     {
         // Given: Missing and blank usernames, invalid claim fields, and an unavailable target precede valid claims.
         _harness.Set("IdentitySeeder:Application:Users:0:UserName", "valid-user");
+        _harness.Set("IdentitySeeder:Application:Users:0:Password", "P@ssword01");
         _harness.Set("IdentitySeeder:Application:UserClaims:0:Claims:0:Type", "permission");
         _harness.Set("IdentitySeeder:Application:UserClaims:0:Claims:0:Value", "read");
         _harness.Set("IdentitySeeder:Application:UserClaims:1:UserName", " ");
@@ -357,6 +366,9 @@ public sealed class IdentitySeederTests
         _harness.Set("IdentitySeeder:Application:Users:0:Roles:1", "Missing");
         _harness.Set("IdentitySeeder:Application:Users:1:UserName", "");
         _harness.Set("IdentitySeeder:Application:Users:2:UserName", "later-user");
+        _harness.Set("IdentitySeeder:Application:Users:0:Password", "P@ssword01");
+        _harness.Set("IdentitySeeder:Application:Users:1:Password", "P@ssword01");
+        _harness.Set("IdentitySeeder:Application:Users:2:Password", "P@ssword01");
 
         // When: Seeding processes the group.
         await _harness.SeedAsync();
@@ -638,6 +650,7 @@ public sealed class IdentitySeederTests
         });
         harness.Set("IdentitySeeder:Demo:Users:0:UserName", "owner");
         harness.Set("IdentitySeeder:Demo:Users:0:Email", "owner@example.com");
+        harness.Set("IdentitySeeder:Demo:Users:0:Password", "P@ssword01");
         harness.Set("IdentitySeeder:Demo:Lists:0:Name", "Groceries");
         harness.Set("IdentitySeeder:Demo:Lists:0:Owner", "owner");
         harness.Set("IdentitySeeder:Demo:Lists:1:Name", "Orphan");

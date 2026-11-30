@@ -156,6 +156,9 @@ public sealed partial class IdentitySeeder<TUser>
                 if (string.IsNullOrWhiteSpace(options.UserName))
                     return SeedResult.Failure("Username is required.");
 
+                if (string.IsNullOrWhiteSpace(options.Password))
+                    return SeedResult.Failure("Password is required.");
+
                 if (await _userManager.FindByNameAsync(options.UserName) is not null)
                     return SeedResult.AlreadyExists("User already exists.");
 
