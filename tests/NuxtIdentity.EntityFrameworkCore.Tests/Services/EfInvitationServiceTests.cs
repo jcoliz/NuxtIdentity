@@ -653,7 +653,7 @@ public class EfInvitationServiceTests
     }
 
     [Test]
-    public void CreateTestAsync_NullEmail_ThrowsArgumentException()
+    public async Task CreateTestAsync_NullEmail_ThrowsArgumentException()
     {
         // Given: A test invitation with null email
         var invitation = new InvitationEntity
@@ -663,12 +663,12 @@ public class EfInvitationServiceTests
 
         // When: Creating a test invitation
         // Then: ArgumentException should be thrown
-        var ex = Assert.ThrowsAsync<ArgumentException>(async () => await _service.CreateTestAsync(invitation));
+        var ex = await Assert.ThrowsAsync<ArgumentException>(async () => await _service.CreateTestAsync(invitation));
         Assert.That(ex!.Message, Does.Match("Email.*required"));
     }
 
     [Test]
-    public void CreateTestAsync_EmptyEmail_ThrowsArgumentException()
+    public async Task CreateTestAsync_EmptyEmail_ThrowsArgumentException()
     {
         // Given: A test invitation with empty email
         var invitation = new InvitationEntity
@@ -678,18 +678,18 @@ public class EfInvitationServiceTests
 
         // When: Creating a test invitation
         // Then: ArgumentException should be thrown
-        var ex = Assert.ThrowsAsync<ArgumentException>(async () => await _service.CreateTestAsync(invitation));
+        var ex = await Assert.ThrowsAsync<ArgumentException>(async () => await _service.CreateTestAsync(invitation));
         Assert.That(ex!.Message, Does.Match("Email.*required"));
     }
 
     [Test]
-    public void CreateTestAsync_NullInvitation_ThrowsArgumentNullException()
+    public async Task CreateTestAsync_NullInvitation_ThrowsArgumentNullException()
     {
         // Given: A null invitation
 
         // When: Creating a test invitation
         // Then: ArgumentNullException should be thrown
-        Assert.ThrowsAsync<ArgumentNullException>(async () => await _service.CreateTestAsync(null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(async () => await _service.CreateTestAsync(null!));
     }
 
     [Test]

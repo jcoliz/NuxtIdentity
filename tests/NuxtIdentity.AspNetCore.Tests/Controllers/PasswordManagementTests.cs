@@ -164,7 +164,7 @@ public class PasswordManagementTests
         var request = new ForgotPasswordRequest { Username = "testuser" };
 
         // Then: A NuxtIdentityConfigurationException should be thrown
-        var exception = Assert.ThrowsAsync<NuxtIdentityConfigurationException>(async () => await controller.ForgotPassword(request));
+        var exception = await Assert.ThrowsAsync<NuxtIdentityConfigurationException>(async () => await controller.ForgotPassword(request));
         Assert.That(exception!.MissingService, Does.Contain("IUserNotifier"));
     }
 

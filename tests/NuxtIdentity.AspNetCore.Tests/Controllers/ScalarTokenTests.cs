@@ -45,12 +45,12 @@ public class ScalarTokenTests
     }
 
     [Test]
-    public void ExchangeScalarToken_CancellationRequested_ThrowsOperationCanceledException()
+    public async Task ExchangeScalarToken_CancellationRequested_ThrowsOperationCanceledException()
     {
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
-        Assert.ThrowsAsync<OperationCanceledException>(async () =>
+        await Assert.ThrowsAsync<OperationCanceledException>(async () =>
             await _controller.ExchangeScalarToken(new ScalarTokenRequest(), cancellation.Token));
     }
 

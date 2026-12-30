@@ -176,7 +176,7 @@ public class ModelBuilderExtensionsTests
 
         // Then it should throw because TokenHash is required
         // EF Core 10 InMemory provider enforces nullability constraints
-        var ex = Assert.ThrowsAsync<DbUpdateException>(async () => await act());
+        var ex = await Assert.ThrowsAsync<DbUpdateException>(async () => await act());
         Assert.That(ex!.Message, Does.Contain("TokenHash"));
     }
 
@@ -200,7 +200,7 @@ public class ModelBuilderExtensionsTests
 
         // Then it should throw because UserId is required
         // EF Core 10 InMemory provider enforces nullability constraints
-        var ex = Assert.ThrowsAsync<DbUpdateException>(async () => await act());
+        var ex = await Assert.ThrowsAsync<DbUpdateException>(async () => await act());
         Assert.That(ex!.Message, Does.Contain("UserId"));
     }
 

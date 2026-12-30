@@ -305,7 +305,7 @@ public class EfRefreshTokenServiceTests
         Func<Task> act = async () => await _service.RevokeRefreshTokenAsync(nonExistentToken);
 
         // Then no exception should be thrown
-        Assert.DoesNotThrowAsync(async () => await act());
+        await Assert.DoesNotThrowAsync(async () => await act());
 
         // And no tokens should exist in the database
         var tokenCount = await _context.RefreshTokens.CountAsync();
@@ -445,7 +445,7 @@ public class EfRefreshTokenServiceTests
         Func<Task> act = async () => await _service.RevokeAllUserTokensAsync(nonExistentUserId);
 
         // Then no exception should be thrown
-        Assert.DoesNotThrowAsync(async () => await act());
+        await Assert.DoesNotThrowAsync(async () => await act());
     }
 
     /// <summary>

@@ -63,10 +63,10 @@ public class IdentityUserClaimsProviderTests
 
         // Assert
         Assert.That(claims, Is.Not.Empty);
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Sub && c.Value == user.Id));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Name && c.Value == user.UserName));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Email && c.Value == user.Email));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Jti));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Sub && c.Value == user.Id));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Name && c.Value == user.UserName));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Email && c.Value == user.Email));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Jti));
     }
 
     [Test]
@@ -85,8 +85,8 @@ public class IdentityUserClaimsProviderTests
         var claims = (await _claimsProvider.GetClaimsAsync(user)).ToList();
 
         // Assert
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == ClaimTypes.Role && c.Value == "Admin"));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == ClaimTypes.Role && c.Value == "User"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == ClaimTypes.Role && c.Value == "Admin"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == ClaimTypes.Role && c.Value == "User"));
     }
 
     [Test]
@@ -109,8 +109,8 @@ public class IdentityUserClaimsProviderTests
         var claims = (await _claimsProvider.GetClaimsAsync(user)).ToList();
 
         // Assert
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "subscription" && c.Value == "premium"));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "department" && c.Value == "engineering"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "subscription" && c.Value == "premium"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "department" && c.Value == "engineering"));
     }
 
     [Test]
@@ -139,8 +139,8 @@ public class IdentityUserClaimsProviderTests
         var claims = (await _claimsProvider.GetClaimsAsync(user)).ToList();
 
         // Assert
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "permission" && c.Value == "manage_users"));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "permission" && c.Value == "view_reports"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "permission" && c.Value == "manage_users"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "permission" && c.Value == "view_reports"));
     }
 
     [Test]
@@ -206,9 +206,9 @@ public class IdentityUserClaimsProviderTests
 
         // Assert
         Assert.That(claims, Is.Not.Empty);
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == ClaimTypes.Role && c.Value == roleName));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == ClaimTypes.Role && c.Value == roleName));
         // Should still have standard claims even though role wasn't found
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Sub));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Sub));
     }
 
     [Test]
@@ -239,8 +239,8 @@ public class IdentityUserClaimsProviderTests
         var claims = (await _claimsProvider.GetClaimsAsync(user)).ToList();
 
         // Assert
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "permission" && c.Value == "admin"));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == "permission" && c.Value == "basic"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "permission" && c.Value == "admin"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == "permission" && c.Value == "basic"));
     }
 
     [Test]
@@ -259,9 +259,9 @@ public class IdentityUserClaimsProviderTests
 
         // Assert
         Assert.That(claims, Is.Not.Empty);
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Name && c.Value == ""));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Email && c.Value == ""));
-        Assert.That(claims, Has.Some.Matches<Claim>(c => c.Type == JwtRegisteredClaimNames.Sub && c.Value == "user123"));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Name && c.Value == ""));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Email && c.Value == ""));
+        Assert.That(claims, Has.Some.Matches<Claim>(c => c is not null && c.Type == JwtRegisteredClaimNames.Sub && c.Value == "user123"));
     }
 
     [Test]

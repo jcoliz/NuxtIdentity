@@ -584,7 +584,7 @@ public sealed class IdentitySeederTests
         Assert.That(AsyncDisposeProbeUserValidator.DisposalCount, Is.EqualTo(1));
         Assert.That(await verifyScope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>()
             .RoleExistsAsync("StartupRole"), Is.True);
-        Assert.ThrowsAsync<OperationCanceledException>(
+        await Assert.ThrowsAsync<OperationCanceledException>(
             () => app.SeedNuxtIdentityAsync<TestUser>(cancellation.Token));
     }
 
@@ -600,7 +600,7 @@ public sealed class IdentitySeederTests
         var app = new ApplicationBuilder(serviceProvider);
 
         // When: The startup extension attempts to resolve the seeder.
-        var exception = Assert.ThrowsAsync<InvalidOperationException>(
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
             () => app.SeedNuxtIdentityAsync<TestUser>());
 
         // Then: Dependency-injection setup errors propagate instead of being treated as item failures.
@@ -727,7 +727,7 @@ public sealed class IdentitySeederTests
         harness.Set("IdentitySeeder:Demo:Roles:0:Name", "DemoRole");
 
         // When: Seeding runs and the stage cancels.
-        Assert.ThrowsAsync<OperationCanceledException>(() => harness.SeedAsync(cancellation.Token));
+        await Assert.ThrowsAsync<OperationCanceledException>(() => harness.SeedAsync(cancellation.Token));
 
         // Then: Cancellation is not swallowed as a stage failure and later stages do not run.
         var recorder = harness.Services.GetRequiredService<StageRecorder>();
