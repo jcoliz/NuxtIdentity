@@ -7,7 +7,12 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    
+
+    permissions:
+      id-token: write  # enable GitHub OIDC token issuance for this job
+      contents: read  # allow the job to read repository contents
+      packages: write  # allow the job to publish packages to NuGet
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v7
@@ -53,8 +58,16 @@ jobs:
       env:
         RELEASE_NOTES: ${{ github.event.release.body }}
       
+    - name: Fetch NuGet API key via OIDC login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ vars.NUGET_USER }} # NuGet.org username (profile name), NOT your email address
+        # The NuGet login action uses the OIDC token to get a temporary API key for publishing
+        # No additional secrets are required for this step
+
     - name: Publish to NuGet
-      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ steps.login.outputs.api-key }} --source https://api.nuget.org/v3/index.json --skip-duplicate
       
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
